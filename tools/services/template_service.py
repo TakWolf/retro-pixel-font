@@ -50,7 +50,7 @@ def _handle_demo_html_element(soup: bs4.BeautifulSoup, element: bs4.PageElement,
             else:
                 status = c in alphabet
             if last_status != status:
-                if text_buffer != '':
+                if text_buffer:
                     if last_status:
                         tmp_child = bs4.element.NavigableString(text_buffer)
                     else:
@@ -61,7 +61,7 @@ def _handle_demo_html_element(soup: bs4.BeautifulSoup, element: bs4.PageElement,
                     text_buffer = ''
                 last_status = status
             text_buffer += c
-        if text_buffer != '':
+        if text_buffer:
             if last_status:
                 tmp_child = bs4.element.NavigableString(text_buffer)
             else:
